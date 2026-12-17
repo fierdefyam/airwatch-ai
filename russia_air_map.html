@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_d2fbc9494dd92ce0db821259b14f7580 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="
+        position: fixed; bottom: 20px; left: 20px; width: 210px;
+        background-color: white; border: 1px solid #cbd5e1;
+        border-radius: 10px; padding: 8px 12px;
+        font-family: 'Segoe UI', Arial; font-size: 11px;
+        z-index: 9999; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    ">
+        <b>Качество воздуха (PM2.5)</b><br>
+        <span style="color:#2ecc71; font-size:14px;">●</span> Чисто (&le; 52)<br>
+        <span style="color:#f1c40f; font-size:14px;">●</span> Средне (52–74)<br>
+        <span style="color:#e74c3c; font-size:14px;">●</span> Загрязнено (74–96)<br>
+        <span style="color:#8e44ad; font-size:14px;">●</span> Очень грязно (&gt; 96)<br>
+        <hr style="margin:5px 0;">
+        <small>Норма PM2.5: 35 мкг/м³<br>Ваш порог: 74.0 мкг/м³</small>
+    </div>
+    
+    
+    <div style="
+        position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+        background: rgba(255,255,255,0.92);
+        padding: 6px 16px; border-radius: 10px;
+        font-family: 'Segoe UI', Arial; font-size: 14px; font-weight: 600;
+        color: #0f172a; z-index: 9999; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    ">
+        AirWatch AI — Карта качества воздуха в России
+    </div>
+    
+    
+    <style>
+        .leaflet-control-attribution {
+            display: none !important;
+        }
+    </style>
+    
+    
+            <div class="folium-map" id="map_d2fbc9494dd92ce0db821259b14f7580" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_d2fbc9494dd92ce0db821259b14f7580 = L.map(
+                "map_d2fbc9494dd92ce0db821259b14f7580",
+                {
+                    center: [61.524, 95.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 3,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+
+            
+
+        
+    
+            var tile_layer_3706c4f06ff3c2de4dcc5feaed9b4394 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 2,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_3706c4f06ff3c2de4dcc5feaed9b4394.addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+            var circle_marker_46d3efd01944b184a72eff98d124453d = L.circleMarker(
+                [55.582333137727375, 37.546743417909475],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_a0787cb1b9b6056b95d451ff35d0b101 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_51b5edc1dd758ab79fe358837a5649eb = $(`<div id="html_51b5edc1dd758ab79fe358837a5649eb" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Москва</b> (Центр)<br>PM2.5: <b>29.9 мкг/м³</b> (на 5.1 ниже нормы 35)<br>Влияние: в пределах нормы, риска нет<br>CO₂: 669 ppm (на 331 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 17.3 °C · Влажность: 52% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_a0787cb1b9b6056b95d451ff35d0b101.setContent(html_51b5edc1dd758ab79fe358837a5649eb);
+            
+        
+
+        circle_marker_46d3efd01944b184a72eff98d124453d.bindPopup(popup_a0787cb1b9b6056b95d451ff35d0b101)
+        ;
+
+        
+    
+    
+            circle_marker_46d3efd01944b184a72eff98d124453d.bindTooltip(
+                `<div>
+                     Москва: PM2.5 = 29.9 (на 5.1 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_352aed6d15e32a11bc247c5137c800a9 = L.circleMarker(
+                [59.68915419895594, 30.244687632751134],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_c81dc16546167ea737504cc811e659a8 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_44689c4494b761a345b15925e146d694 = $(`<div id="html_44689c4494b761a345b15925e146d694" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Санкт-Петербург</b> (Северо-Запад)<br>PM2.5: <b>54.1 мкг/м³</b> (на 19.1 выше нормы 35)<br>Влияние: першение в горле, раздражение глаз<br>CO₂: 467 ppm (на 533 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 23.7 °C · Влажность: 48% (в норме 40–65%)<br>Статус: <b>⚠️ Средне</b> — першение в горле и раздражение глаз; чувствительным сократить прогулку.</div></div>`)[0];
+                popup_c81dc16546167ea737504cc811e659a8.setContent(html_44689c4494b761a345b15925e146d694);
+            
+        
+
+        circle_marker_352aed6d15e32a11bc247c5137c800a9.bindPopup(popup_c81dc16546167ea737504cc811e659a8)
+        ;
+
+        
+    
+    
+            circle_marker_352aed6d15e32a11bc247c5137c800a9.bindTooltip(
+                `<div>
+                     Санкт-Петербург: PM2.5 = 54.1 (на 19.1 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ca6bdf87dbfe1d43637bc23b01952add = L.circleMarker(
+                [55.08825576555129, 82.81444402092772],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_a31bf8599f1f8cfaca345c009c4dd1f2 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_083a5666d92b201028523a6a1ee6e89d = $(`<div id="html_083a5666d92b201028523a6a1ee6e89d" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Новосибирск</b> (Сибирь)<br>PM2.5: <b>71.8 мкг/м³</b> (на 36.8 выше нормы 35)<br>Влияние: кашель, одышка, нагрузка на сердце<br>CO₂: 520 ppm (на 480 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 21.2 °C · Влажность: 68% (на 3% выше нормы 40–65%)<br>Статус: <b>⚠️ Средне</b> — першение в горле и раздражение глаз; чувствительным сократить прогулку.</div></div>`)[0];
+                popup_a31bf8599f1f8cfaca345c009c4dd1f2.setContent(html_083a5666d92b201028523a6a1ee6e89d);
+            
+        
+
+        circle_marker_ca6bdf87dbfe1d43637bc23b01952add.bindPopup(popup_a31bf8599f1f8cfaca345c009c4dd1f2)
+        ;
+
+        
+    
+    
+            circle_marker_ca6bdf87dbfe1d43637bc23b01952add.bindTooltip(
+                `<div>
+                     Новосибирск: PM2.5 = 71.8 (на 36.8 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d267425f9dd25a8eac6f0155c922d600 = L.circleMarker(
+                [56.88894367641386, 60.37339987171998],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_da5a65ab67c150439879a6bd00b5e56b = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_66e8aa8015e09256ab43467c643b8f88 = $(`<div id="html_66e8aa8015e09256ab43467c643b8f88" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Екатеринбург</b> (Урал)<br>PM2.5: <b>39.8 мкг/м³</b> (на 4.8 выше нормы 35)<br>Влияние: першение в горле, раздражение глаз<br>CO₂: 499 ppm (на 501 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 8.8 °C · Влажность: 65% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_da5a65ab67c150439879a6bd00b5e56b.setContent(html_66e8aa8015e09256ab43467c643b8f88);
+            
+        
+
+        circle_marker_d267425f9dd25a8eac6f0155c922d600.bindPopup(popup_da5a65ab67c150439879a6bd00b5e56b)
+        ;
+
+        
+    
+    
+            circle_marker_d267425f9dd25a8eac6f0155c922d600.bindTooltip(
+                `<div>
+                     Екатеринбург: PM2.5 = 39.8 (на 4.8 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_19ef65f5c9e37555b1c547187aaac80c = L.circleMarker(
+                [56.03568831678987, 48.865251287730494],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_300a5d5fb785377f5a733e14d2aff66c = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_c762971208a5c8f848e290176a82d5c6 = $(`<div id="html_c762971208a5c8f848e290176a82d5c6" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Казань</b> (Поволжье)<br>PM2.5: <b>72.5 мкг/м³</b> (на 37.5 выше нормы 35)<br>Влияние: кашель, одышка, нагрузка на сердце<br>CO₂: 533 ppm (на 467 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 22.8 °C · Влажность: 79% (на 14% выше нормы 40–65%)<br>Статус: <b>⚠️ Средне</b> — першение в горле и раздражение глаз; чувствительным сократить прогулку.</div></div>`)[0];
+                popup_300a5d5fb785377f5a733e14d2aff66c.setContent(html_c762971208a5c8f848e290176a82d5c6);
+            
+        
+
+        circle_marker_19ef65f5c9e37555b1c547187aaac80c.bindPopup(popup_300a5d5fb785377f5a733e14d2aff66c)
+        ;
+
+        
+    
+    
+            circle_marker_19ef65f5c9e37555b1c547187aaac80c.bindTooltip(
+                `<div>
+                     Казань: PM2.5 = 72.5 (на 37.5 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f112d5d36850a059e8e24c9a5f5c5552 = L.circleMarker(
+                [56.38660406190383, 44.14516835966609],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_02851794f0f5ced391a61c836cfd278f = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_3fc0906a52f87874314d4bf2489ee2a6 = $(`<div id="html_3fc0906a52f87874314d4bf2489ee2a6" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Нижний Новгород</b> (Поволжье)<br>PM2.5: <b>35.2 мкг/м³</b> (на 0.2 выше нормы 35)<br>Влияние: першение в горле, раздражение глаз<br>CO₂: 1103 ppm (на 103 выше нормы 1000); сонливость, вялость, головная боль<br>Температура: 20.6 °C · Влажность: 50% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_02851794f0f5ced391a61c836cfd278f.setContent(html_3fc0906a52f87874314d4bf2489ee2a6);
+            
+        
+
+        circle_marker_f112d5d36850a059e8e24c9a5f5c5552.bindPopup(popup_02851794f0f5ced391a61c836cfd278f)
+        ;
+
+        
+    
+    
+            circle_marker_f112d5d36850a059e8e24c9a5f5c5552.bindTooltip(
+                `<div>
+                     Нижний Новгород: PM2.5 = 35.2 (на 0.2 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1e71e41b4dda2c5e69364a19abcdad04 = L.circleMarker(
+                [55.3056342553507, 61.27712017078325],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_03740a9a6c1cc34153d51541d17ca776 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_95cec1fa479f5d8158a0ee2aeb6dcdf3 = $(`<div id="html_95cec1fa479f5d8158a0ee2aeb6dcdf3" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Челябинск</b> (Урал)<br>PM2.5: <b>47.2 мкг/м³</b> (на 12.2 выше нормы 35)<br>Влияние: першение в горле, раздражение глаз<br>CO₂: 1102 ppm (на 102 выше нормы 1000); сонливость, вялость, головная боль<br>Температура: 21.0 °C · Влажность: 76% (на 11% выше нормы 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_03740a9a6c1cc34153d51541d17ca776.setContent(html_95cec1fa479f5d8158a0ee2aeb6dcdf3);
+            
+        
+
+        circle_marker_1e71e41b4dda2c5e69364a19abcdad04.bindPopup(popup_03740a9a6c1cc34153d51541d17ca776)
+        ;
+
+        
+    
+    
+            circle_marker_1e71e41b4dda2c5e69364a19abcdad04.bindTooltip(
+                `<div>
+                     Челябинск: PM2.5 = 47.2 (на 12.2 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_01d026168195371f8a3ad07f03f7ffbd = L.circleMarker(
+                [54.97842276089622, 73.08192226785691],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_a08ac8541592da9c49f9130cdd5ebb66 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_a2716b6083edb36b89907b469808226c = $(`<div id="html_a2716b6083edb36b89907b469808226c" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Омск</b> (Сибирь)<br>PM2.5: <b>23.5 мкг/м³</b> (на 11.5 ниже нормы 35)<br>Влияние: безопасно, дыхание свободное<br>CO₂: 501 ppm (на 499 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 10.5 °C · Влажность: 55% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_a08ac8541592da9c49f9130cdd5ebb66.setContent(html_a2716b6083edb36b89907b469808226c);
+            
+        
+
+        circle_marker_01d026168195371f8a3ad07f03f7ffbd.bindPopup(popup_a08ac8541592da9c49f9130cdd5ebb66)
+        ;
+
+        
+    
+    
+            circle_marker_01d026168195371f8a3ad07f03f7ffbd.bindTooltip(
+                `<div>
+                     Омск: PM2.5 = 23.5 (на 11.5 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9fbe58add0909ee63c3caa8f000a9d6b = L.circleMarker(
+                [52.95683923512327, 49.92876811327603],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_63d9ecacff6280c66058a315d60a0300 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_8a1338f18dec60d31b892c73d989d8b0 = $(`<div id="html_8a1338f18dec60d31b892c73d989d8b0" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Самара</b> (Поволжье)<br>PM2.5: <b>75.7 мкг/м³</b> (на 40.7 выше нормы 35)<br>Влияние: кашель, одышка, нагрузка на сердце<br>CO₂: 982 ppm (на 18 ниже нормы 1000); норма, слегка заметна духота<br>Температура: 15.8 °C · Влажность: 78% (на 13% выше нормы 40–65%)<br>Статус: <b>🆘 Загрязнено</b> — кашель, одышка, нагрузка на сердце; астматикам остаться в помещении.</div></div>`)[0];
+                popup_63d9ecacff6280c66058a315d60a0300.setContent(html_8a1338f18dec60d31b892c73d989d8b0);
+            
+        
+
+        circle_marker_9fbe58add0909ee63c3caa8f000a9d6b.bindPopup(popup_63d9ecacff6280c66058a315d60a0300)
+        ;
+
+        
+    
+    
+            circle_marker_9fbe58add0909ee63c3caa8f000a9d6b.bindTooltip(
+                `<div>
+                     Самара: PM2.5 = 75.7 (на 40.7 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2fce7f94120b9405fc626fdcf46c1625 = L.circleMarker(
+                [47.23882128006288, 39.72595592197605],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_47c545d5467cd3dcbc7dd8019790a549 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_29ff5129b9d96f601bb8910305d82ce9 = $(`<div id="html_29ff5129b9d96f601bb8910305d82ce9" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Ростов-на-Дону</b> (Юг)<br>PM2.5: <b>6.0 мкг/м³</b> (на 29.0 ниже нормы 35)<br>Влияние: идеально для лёгких<br>CO₂: 512 ppm (на 488 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 9.3 °C · Влажность: 61% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_47c545d5467cd3dcbc7dd8019790a549.setContent(html_29ff5129b9d96f601bb8910305d82ce9);
+            
+        
+
+        circle_marker_2fce7f94120b9405fc626fdcf46c1625.bindPopup(popup_47c545d5467cd3dcbc7dd8019790a549)
+        ;
+
+        
+    
+    
+            circle_marker_2fce7f94120b9405fc626fdcf46c1625.bindTooltip(
+                `<div>
+                     Ростов-на-Дону: PM2.5 = 6.0 (на 29.0 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1b101972337b332de561eadf308b09e2 = L.circleMarker(
+                [54.758855933184286, 56.194916035770646],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_62554b57a68ae317b1128e7c28feb6ef = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_9d0ca778f82193f61d40cf46e140927c = $(`<div id="html_9d0ca778f82193f61d40cf46e140927c" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Уфа</b> (Урал)<br>PM2.5: <b>23.9 мкг/м³</b> (на 11.1 ниже нормы 35)<br>Влияние: безопасно, дыхание свободное<br>CO₂: 752 ppm (на 248 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 18.5 °C · Влажность: 40% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_62554b57a68ae317b1128e7c28feb6ef.setContent(html_9d0ca778f82193f61d40cf46e140927c);
+            
+        
+
+        circle_marker_1b101972337b332de561eadf308b09e2.bindPopup(popup_62554b57a68ae317b1128e7c28feb6ef)
+        ;
+
+        
+    
+    
+            circle_marker_1b101972337b332de561eadf308b09e2.bindTooltip(
+                `<div>
+                     Уфа: PM2.5 = 23.9 (на 11.1 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_98fc8c24644065a24ceee8d0a53a57d1 = L.circleMarker(
+                [56.16418650346876, 92.81808806935992],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_d462eb7f7564c7562dd493a9c2f7c7dd = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_b8d58538fb14bcfcdaabdcc517b0b362 = $(`<div id="html_b8d58538fb14bcfcdaabdcc517b0b362" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Красноярск</b> (Сибирь)<br>PM2.5: <b>10.4 мкг/м³</b> (на 24.6 ниже нормы 35)<br>Влияние: идеально для лёгких<br>CO₂: 745 ppm (на 255 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 13.2 °C · Влажность: 75% (на 10% выше нормы 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_d462eb7f7564c7562dd493a9c2f7c7dd.setContent(html_b8d58538fb14bcfcdaabdcc517b0b362);
+            
+        
+
+        circle_marker_98fc8c24644065a24ceee8d0a53a57d1.bindPopup(popup_d462eb7f7564c7562dd493a9c2f7c7dd)
+        ;
+
+        
+    
+    
+            circle_marker_98fc8c24644065a24ceee8d0a53a57d1.bindTooltip(
+                `<div>
+                     Красноярск: PM2.5 = 10.4 (на 24.6 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_37e07d32596c95fb7337f45766cda97a = L.circleMarker(
+                [51.80722481582621, 38.98022585020091],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_c2db984f90ea5147ec6cec7b598feed9 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_5def0136bb086270eff525605174ae18 = $(`<div id="html_5def0136bb086270eff525605174ae18" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Воронеж</b> (Центр)<br>PM2.5: <b>5 мкг/м³</b> (на 30.0 ниже нормы 35)<br>Влияние: идеально для лёгких<br>CO₂: 570 ppm (на 430 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 24.0 °C · Влажность: 43% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_c2db984f90ea5147ec6cec7b598feed9.setContent(html_5def0136bb086270eff525605174ae18);
+            
+        
+
+        circle_marker_37e07d32596c95fb7337f45766cda97a.bindPopup(popup_c2db984f90ea5147ec6cec7b598feed9)
+        ;
+
+        
+    
+    
+            circle_marker_37e07d32596c95fb7337f45766cda97a.bindTooltip(
+                `<div>
+                     Воронеж: PM2.5 = 5 (на 30.0 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8cb4c0895dede49518d734f9a5b71261 = L.circleMarker(
+                [57.84160956368045, 56.02189069048104],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_1e59279be28e0ea62cc7c97f9307d021 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_f0c32b192f4e0d3ad23877e00c9ec340 = $(`<div id="html_f0c32b192f4e0d3ad23877e00c9ec340" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Пермь</b> (Урал)<br>PM2.5: <b>59.5 мкг/м³</b> (на 24.5 выше нормы 35)<br>Влияние: кашель, одышка, нагрузка на сердце<br>CO₂: 1097 ppm (на 97 выше нормы 1000); сонливость, вялость, головная боль<br>Температура: 14.0 °C · Влажность: 56% (в норме 40–65%)<br>Статус: <b>⚠️ Средне</b> — першение в горле и раздражение глаз; чувствительным сократить прогулку.</div></div>`)[0];
+                popup_1e59279be28e0ea62cc7c97f9307d021.setContent(html_f0c32b192f4e0d3ad23877e00c9ec340);
+            
+        
+
+        circle_marker_8cb4c0895dede49518d734f9a5b71261.bindPopup(popup_1e59279be28e0ea62cc7c97f9307d021)
+        ;
+
+        
+    
+    
+            circle_marker_8cb4c0895dede49518d734f9a5b71261.bindTooltip(
+                `<div>
+                     Пермь: PM2.5 = 59.5 (на 24.5 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b4bd7abbb82ac53b225a62b1285624c1 = L.circleMarker(
+                [48.90751709768371, 44.515077598939634],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_a75e27ea7a1f88bd1832ced5b932e680 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_ac662e02682e7f63942c107083c1882a = $(`<div id="html_ac662e02682e7f63942c107083c1882a" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Волгоград</b> (Юг)<br>PM2.5: <b>39.2 мкг/м³</b> (на 4.2 выше нормы 35)<br>Влияние: першение в горле, раздражение глаз<br>CO₂: 1128 ppm (на 128 выше нормы 1000); сонливость, вялость, головная боль<br>Температура: 24.5 °C · Влажность: 53% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_a75e27ea7a1f88bd1832ced5b932e680.setContent(html_ac662e02682e7f63942c107083c1882a);
+            
+        
+
+        circle_marker_b4bd7abbb82ac53b225a62b1285624c1.bindPopup(popup_a75e27ea7a1f88bd1832ced5b932e680)
+        ;
+
+        
+    
+    
+            circle_marker_b4bd7abbb82ac53b225a62b1285624c1.bindTooltip(
+                `<div>
+                     Волгоград: PM2.5 = 39.2 (на 4.2 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b316c7f736ae6e80629e21f83e1e6750 = L.circleMarker(
+                [45.006650178001486, 39.13999367409479],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_67278a37240b647ebaadbdf609b76964 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_8a931274265d548c326e76956645007f = $(`<div id="html_8a931274265d548c326e76956645007f" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Краснодар</b> (Юг)<br>PM2.5: <b>45.8 мкг/м³</b> (на 10.8 выше нормы 35)<br>Влияние: першение в горле, раздражение глаз<br>CO₂: 531 ppm (на 469 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 22.1 °C · Влажность: 47% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_67278a37240b647ebaadbdf609b76964.setContent(html_8a931274265d548c326e76956645007f);
+            
+        
+
+        circle_marker_b316c7f736ae6e80629e21f83e1e6750.bindPopup(popup_67278a37240b647ebaadbdf609b76964)
+        ;
+
+        
+    
+    
+            circle_marker_b316c7f736ae6e80629e21f83e1e6750.bindTooltip(
+                `<div>
+                     Краснодар: PM2.5 = 45.8 (на 10.8 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_de9136ded201084474e58b6b0fe8d172 = L.circleMarker(
+                [51.43943945128899, 45.83759419713208],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_b67cca014b8242769d6536e46bab9601 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_139312d7a40f3b79f4fe9025a63e602b = $(`<div id="html_139312d7a40f3b79f4fe9025a63e602b" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Саратов</b> (Поволжье)<br>PM2.5: <b>17.3 мкг/м³</b> (на 17.7 ниже нормы 35)<br>Влияние: безопасно, дыхание свободное<br>CO₂: 554 ppm (на 446 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 13.7 °C · Влажность: 78% (на 13% выше нормы 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_b67cca014b8242769d6536e46bab9601.setContent(html_139312d7a40f3b79f4fe9025a63e602b);
+            
+        
+
+        circle_marker_de9136ded201084474e58b6b0fe8d172.bindPopup(popup_b67cca014b8242769d6536e46bab9601)
+        ;
+
+        
+    
+    
+            circle_marker_de9136ded201084474e58b6b0fe8d172.bindTooltip(
+                `<div>
+                     Саратов: PM2.5 = 17.3 (на 17.7 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2e968612adef08bf27109f7fa225c1da = L.circleMarker(
+                [57.159488460323324, 65.69915163968396],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_c5dfed8378dea90153e4f8944249ed50 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_61025681050c4c8996a4b4b400836c24 = $(`<div id="html_61025681050c4c8996a4b4b400836c24" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Тюмень</b> (Урал)<br>PM2.5: <b>51.9 мкг/м³</b> (на 16.9 выше нормы 35)<br>Влияние: першение в горле, раздражение глаз<br>CO₂: 1146 ppm (на 146 выше нормы 1000); сонливость, вялость, головная боль<br>Температура: 8.1 °C · Влажность: 61% (в норме 40–65%)<br>Статус: <b>⚠️ Средне</b> — першение в горле и раздражение глаз; чувствительным сократить прогулку.</div></div>`)[0];
+                popup_c5dfed8378dea90153e4f8944249ed50.setContent(html_61025681050c4c8996a4b4b400836c24);
+            
+        
+
+        circle_marker_2e968612adef08bf27109f7fa225c1da.bindPopup(popup_c5dfed8378dea90153e4f8944249ed50)
+        ;
+
+        
+    
+    
+            circle_marker_2e968612adef08bf27109f7fa225c1da.bindTooltip(
+                `<div>
+                     Тюмень: PM2.5 = 51.9 (на 16.9 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_af5a22f1e26ac47e689f8613f1da6e5d = L.circleMarker(
+                [53.30328720608087, 49.30124799748189],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_9bee8169402a90997872d64ed0a953be = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_98079e327830866e9351bf1be95348b0 = $(`<div id="html_98079e327830866e9351bf1be95348b0" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Тольятти</b> (Поволжье)<br>PM2.5: <b>52.2 мкг/м³</b> (на 17.2 выше нормы 35)<br>Влияние: першение в горле, раздражение глаз<br>CO₂: 1002 ppm (на 2 выше нормы 1000); сонливость, вялость, головная боль<br>Температура: 16.7 °C · Влажность: 78% (на 13% выше нормы 40–65%)<br>Статус: <b>⚠️ Средне</b> — першение в горле и раздражение глаз; чувствительным сократить прогулку.</div></div>`)[0];
+                popup_9bee8169402a90997872d64ed0a953be.setContent(html_98079e327830866e9351bf1be95348b0);
+            
+        
+
+        circle_marker_af5a22f1e26ac47e689f8613f1da6e5d.bindPopup(popup_9bee8169402a90997872d64ed0a953be)
+        ;
+
+        
+    
+    
+            circle_marker_af5a22f1e26ac47e689f8613f1da6e5d.bindTooltip(
+                `<div>
+                     Тольятти: PM2.5 = 52.2 (на 17.2 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_29ffac23d9896c103f88fc6dd4d58b14 = L.circleMarker(
+                [56.87541497198677, 53.36628061327477],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_c9d5d37eb1e99a0551b6c72f7bfa4518 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_26dab7a749570aa0d5f4be1dbbc47a3b = $(`<div id="html_26dab7a749570aa0d5f4be1dbbc47a3b" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Ижевск</b> (Урал)<br>PM2.5: <b>45.0 мкг/м³</b> (на 10.0 выше нормы 35)<br>Влияние: першение в горле, раздражение глаз<br>CO₂: 433 ppm (на 567 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 14.5 °C · Влажность: 78% (на 13% выше нормы 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_c9d5d37eb1e99a0551b6c72f7bfa4518.setContent(html_26dab7a749570aa0d5f4be1dbbc47a3b);
+            
+        
+
+        circle_marker_29ffac23d9896c103f88fc6dd4d58b14.bindPopup(popup_c9d5d37eb1e99a0551b6c72f7bfa4518)
+        ;
+
+        
+    
+    
+            circle_marker_29ffac23d9896c103f88fc6dd4d58b14.bindTooltip(
+                `<div>
+                     Ижевск: PM2.5 = 45.0 (на 10.0 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0ec0d8dc68164f8a569f6a505edd40c9 = L.circleMarker(
+                [53.309471946295396, 83.5879520738765],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_214973292f1f48de974170e05111f090 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_c7558334703789d90e330462518be35d = $(`<div id="html_c7558334703789d90e330462518be35d" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Барнаул</b> (Сибирь)<br>PM2.5: <b>73.6 мкг/м³</b> (на 38.6 выше нормы 35)<br>Влияние: кашель, одышка, нагрузка на сердце<br>CO₂: 442 ppm (на 558 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 11.5 °C · Влажность: 45% (в норме 40–65%)<br>Статус: <b>⚠️ Средне</b> — першение в горле и раздражение глаз; чувствительным сократить прогулку.</div></div>`)[0];
+                popup_214973292f1f48de974170e05111f090.setContent(html_c7558334703789d90e330462518be35d);
+            
+        
+
+        circle_marker_0ec0d8dc68164f8a569f6a505edd40c9.bindPopup(popup_214973292f1f48de974170e05111f090)
+        ;
+
+        
+    
+    
+            circle_marker_0ec0d8dc68164f8a569f6a505edd40c9.bindTooltip(
+                `<div>
+                     Барнаул: PM2.5 = 73.6 (на 38.6 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9d9d4f1888073c5c300b69b96d43af18 = L.circleMarker(
+                [54.066417560369196, 48.55210644861523],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_cb0f875856a308798ae432df71706283 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_e704352228a6bc237d15b3c6cf232814 = $(`<div id="html_e704352228a6bc237d15b3c6cf232814" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Ульяновск</b> (Поволжье)<br>PM2.5: <b>26.9 мкг/м³</b> (на 8.1 ниже нормы 35)<br>Влияние: в пределах нормы, риска нет<br>CO₂: 513 ppm (на 487 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 23.0 °C · Влажность: 55% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_cb0f875856a308798ae432df71706283.setContent(html_e704352228a6bc237d15b3c6cf232814);
+            
+        
+
+        circle_marker_9d9d4f1888073c5c300b69b96d43af18.bindPopup(popup_cb0f875856a308798ae432df71706283)
+        ;
+
+        
+    
+    
+            circle_marker_9d9d4f1888073c5c300b69b96d43af18.bindTooltip(
+                `<div>
+                     Ульяновск: PM2.5 = 26.9 (на 8.1 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2367c3001302eeb1230b530ab2643e79 = L.circleMarker(
+                [52.25010818733675, 104.08768826974308],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_d30f9fdcbcec39c1bd8c4eacd820ab1a = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_504f5f7ce878932076c9b84829a73ff5 = $(`<div id="html_504f5f7ce878932076c9b84829a73ff5" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Иркутск</b> (Сибирь)<br>PM2.5: <b>50.6 мкг/м³</b> (на 15.6 выше нормы 35)<br>Влияние: першение в горле, раздражение глаз<br>CO₂: 672 ppm (на 328 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 23.8 °C · Влажность: 70% (на 5% выше нормы 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_d30f9fdcbcec39c1bd8c4eacd820ab1a.setContent(html_504f5f7ce878932076c9b84829a73ff5);
+            
+        
+
+        circle_marker_2367c3001302eeb1230b530ab2643e79.bindPopup(popup_d30f9fdcbcec39c1bd8c4eacd820ab1a)
+        ;
+
+        
+    
+    
+            circle_marker_2367c3001302eeb1230b530ab2643e79.bindTooltip(
+                `<div>
+                     Иркутск: PM2.5 = 50.6 (на 15.6 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_535ff185a9f3e1807e079389ed917d67 = L.circleMarker(
+                [48.683814292102156, 135.10145680355345],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_3f949c21a723912c46f18471a4b45f62 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_193e616f33397d88bb6308ce6c5c0757 = $(`<div id="html_193e616f33397d88bb6308ce6c5c0757" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Хабаровск</b> (Дальний Восток)<br>PM2.5: <b>36.5 мкг/м³</b> (на 1.5 выше нормы 35)<br>Влияние: першение в горле, раздражение глаз<br>CO₂: 457 ppm (на 543 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 20.7 °C · Влажность: 43% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_3f949c21a723912c46f18471a4b45f62.setContent(html_193e616f33397d88bb6308ce6c5c0757);
+            
+        
+
+        circle_marker_535ff185a9f3e1807e079389ed917d67.bindPopup(popup_3f949c21a723912c46f18471a4b45f62)
+        ;
+
+        
+    
+    
+            circle_marker_535ff185a9f3e1807e079389ed917d67.bindTooltip(
+                `<div>
+                     Хабаровск: PM2.5 = 36.5 (на 1.5 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3270784ec3ee6b034f50fa41d4ce1547 = L.circleMarker(
+                [57.59073107081561, 39.86395093948007],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_3d92ca2498cf61adcc8684a53f4e2f38 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_e7468bd1beeeab37ad353da5dd60427c = $(`<div id="html_e7468bd1beeeab37ad353da5dd60427c" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Ярославль</b> (Центр)<br>PM2.5: <b>9.3 мкг/м³</b> (на 25.7 ниже нормы 35)<br>Влияние: идеально для лёгких<br>CO₂: 585 ppm (на 415 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 21.1 °C · Влажность: 43% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_3d92ca2498cf61adcc8684a53f4e2f38.setContent(html_e7468bd1beeeab37ad353da5dd60427c);
+            
+        
+
+        circle_marker_3270784ec3ee6b034f50fa41d4ce1547.bindPopup(popup_3d92ca2498cf61adcc8684a53f4e2f38)
+        ;
+
+        
+    
+    
+            circle_marker_3270784ec3ee6b034f50fa41d4ce1547.bindTooltip(
+                `<div>
+                     Ярославль: PM2.5 = 9.3 (на 25.7 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d7143ee0f66056d374e3f61163118284 = L.circleMarker(
+                [43.23554582883331, 132.012211174047],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_e2d5c894762f49cc27ae7826c76c367a = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_71c08d76165a98b0eced953d16cce83f = $(`<div id="html_71c08d76165a98b0eced953d16cce83f" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Владивосток</b> (Дальний Восток)<br>PM2.5: <b>61.5 мкг/м³</b> (на 26.5 выше нормы 35)<br>Влияние: кашель, одышка, нагрузка на сердце<br>CO₂: 425 ppm (на 575 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 8.4 °C · Влажность: 58% (в норме 40–65%)<br>Статус: <b>⚠️ Средне</b> — першение в горле и раздражение глаз; чувствительным сократить прогулку.</div></div>`)[0];
+                popup_e2d5c894762f49cc27ae7826c76c367a.setContent(html_71c08d76165a98b0eced953d16cce83f);
+            
+        
+
+        circle_marker_d7143ee0f66056d374e3f61163118284.bindPopup(popup_e2d5c894762f49cc27ae7826c76c367a)
+        ;
+
+        
+    
+    
+            circle_marker_d7143ee0f66056d374e3f61163118284.bindTooltip(
+                `<div>
+                     Владивосток: PM2.5 = 61.5 (на 26.5 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_72a85a679ce489a64c966657fb34daf5 = L.circleMarker(
+                [43.13456138223199, 47.593285910852224],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_a902b0ff387442edefc90976646f93e4 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_399d7e108b9bffaa0989efa1204efe55 = $(`<div id="html_399d7e108b9bffaa0989efa1204efe55" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Махачкала</b> (Кавказ)<br>PM2.5: <b>55.6 мкг/м³</b> (на 20.6 выше нормы 35)<br>Влияние: кашель, одышка, нагрузка на сердце<br>CO₂: 860 ppm (на 140 ниже нормы 1000); норма, слегка заметна духота<br>Температура: 22.6 °C · Влажность: 57% (в норме 40–65%)<br>Статус: <b>⚠️ Средне</b> — першение в горле и раздражение глаз; чувствительным сократить прогулку.</div></div>`)[0];
+                popup_a902b0ff387442edefc90976646f93e4.setContent(html_399d7e108b9bffaa0989efa1204efe55);
+            
+        
+
+        circle_marker_72a85a679ce489a64c966657fb34daf5.bindPopup(popup_a902b0ff387442edefc90976646f93e4)
+        ;
+
+        
+    
+    
+            circle_marker_72a85a679ce489a64c966657fb34daf5.bindTooltip(
+                `<div>
+                     Махачкала: PM2.5 = 55.6 (на 20.6 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7651e49f2e99ece8e62744ea544ce0cf = L.circleMarker(
+                [56.3893826000663, 84.79616988073404],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_b5f7e7a7dba4fd951272529452eb96de = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_017b6a42066ad424e69c16e941b096c2 = $(`<div id="html_017b6a42066ad424e69c16e941b096c2" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Томск</b> (Сибирь)<br>PM2.5: <b>86.1 мкг/м³</b> (на 51.1 выше нормы 35)<br>Влияние: кашель, одышка, нагрузка на сердце<br>CO₂: 1056 ppm (на 56 выше нормы 1000); сонливость, вялость, головная боль<br>Температура: 8.7 °C · Влажность: 66% (на 1% выше нормы 40–65%)<br>Статус: <b>🆘 Загрязнено</b> — кашель, одышка, нагрузка на сердце; астматикам остаться в помещении.</div></div>`)[0];
+                popup_b5f7e7a7dba4fd951272529452eb96de.setContent(html_017b6a42066ad424e69c16e941b096c2);
+            
+        
+
+        circle_marker_7651e49f2e99ece8e62744ea544ce0cf.bindPopup(popup_b5f7e7a7dba4fd951272529452eb96de)
+        ;
+
+        
+    
+    
+            circle_marker_7651e49f2e99ece8e62744ea544ce0cf.bindTooltip(
+                `<div>
+                     Томск: PM2.5 = 86.1 (на 51.1 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7fe792c2b13efc5a8c6cca746388b237 = L.circleMarker(
+                [51.687126145014226, 55.177817224429965],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_96f4c3b51c6f024b2eebf8b65e7a3d08 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_66c1b03f571421d4e05b386e13012f98 = $(`<div id="html_66c1b03f571421d4e05b386e13012f98" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Оренбург</b> (Урал)<br>PM2.5: <b>70.4 мкг/м³</b> (на 35.4 выше нормы 35)<br>Влияние: кашель, одышка, нагрузка на сердце<br>CO₂: 725 ppm (на 275 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 15.7 °C · Влажность: 55% (в норме 40–65%)<br>Статус: <b>⚠️ Средне</b> — першение в горле и раздражение глаз; чувствительным сократить прогулку.</div></div>`)[0];
+                popup_96f4c3b51c6f024b2eebf8b65e7a3d08.setContent(html_66c1b03f571421d4e05b386e13012f98);
+            
+        
+
+        circle_marker_7fe792c2b13efc5a8c6cca746388b237.bindPopup(popup_96f4c3b51c6f024b2eebf8b65e7a3d08)
+        ;
+
+        
+    
+    
+            circle_marker_7fe792c2b13efc5a8c6cca746388b237.bindTooltip(
+                `<div>
+                     Оренбург: PM2.5 = 70.4 (на 35.4 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_72832e2b806569464954b54ada8da132 = L.circleMarker(
+                [55.39762591760659, 86.05827798000361],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_52ab9cfbc2dd53c6b52e80f2228b82f3 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_56e452465483c339969d80c95bde56f6 = $(`<div id="html_56e452465483c339969d80c95bde56f6" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Кемерово</b> (Сибирь)<br>PM2.5: <b>63.6 мкг/м³</b> (на 28.6 выше нормы 35)<br>Влияние: кашель, одышка, нагрузка на сердце<br>CO₂: 482 ppm (на 518 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 17.5 °C · Влажность: 43% (в норме 40–65%)<br>Статус: <b>⚠️ Средне</b> — першение в горле и раздражение глаз; чувствительным сократить прогулку.</div></div>`)[0];
+                popup_52ab9cfbc2dd53c6b52e80f2228b82f3.setContent(html_56e452465483c339969d80c95bde56f6);
+            
+        
+
+        circle_marker_72832e2b806569464954b54ada8da132.bindPopup(popup_52ab9cfbc2dd53c6b52e80f2228b82f3)
+        ;
+
+        
+    
+    
+            circle_marker_72832e2b806569464954b54ada8da132.bindTooltip(
+                `<div>
+                     Кемерово: PM2.5 = 63.6 (на 28.6 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_878e8098d089b4fe7858191570f3a59a = L.circleMarker(
+                [54.552082999813834, 39.921038566075055],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_810cff9d17b2b7eb38f858a93380cc95 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_4450cf7c39cc798da676aac9a14bee4e = $(`<div id="html_4450cf7c39cc798da676aac9a14bee4e" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Рязань</b> (Центр)<br>PM2.5: <b>51.7 мкг/м³</b> (на 16.7 выше нормы 35)<br>Влияние: першение в горле, раздражение глаз<br>CO₂: 913 ppm (на 87 ниже нормы 1000); норма, слегка заметна духота<br>Температура: 9.5 °C · Влажность: 59% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_810cff9d17b2b7eb38f858a93380cc95.setContent(html_4450cf7c39cc798da676aac9a14bee4e);
+            
+        
+
+        circle_marker_878e8098d089b4fe7858191570f3a59a.bindPopup(popup_810cff9d17b2b7eb38f858a93380cc95)
+        ;
+
+        
+    
+    
+            circle_marker_878e8098d089b4fe7858191570f3a59a.bindTooltip(
+                `<div>
+                     Рязань: PM2.5 = 51.7 (на 16.7 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e69902f817785d235a7f4e52697f80d1 = L.circleMarker(
+                [46.13160003301373, 47.92369433271277],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_d8d261e5322dfdf1830b4a96718923fd = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_777491edb5b65977ca8fbe9c840bb186 = $(`<div id="html_777491edb5b65977ca8fbe9c840bb186" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Астрахань</b> (Юг)<br>PM2.5: <b>45.9 мкг/м³</b> (на 10.9 выше нормы 35)<br>Влияние: першение в горле, раздражение глаз<br>CO₂: 697 ppm (на 303 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 19.6 °C · Влажность: 74% (на 9% выше нормы 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_d8d261e5322dfdf1830b4a96718923fd.setContent(html_777491edb5b65977ca8fbe9c840bb186);
+            
+        
+
+        circle_marker_e69902f817785d235a7f4e52697f80d1.bindPopup(popup_d8d261e5322dfdf1830b4a96718923fd)
+        ;
+
+        
+    
+    
+            circle_marker_e69902f817785d235a7f4e52697f80d1.bindTooltip(
+                `<div>
+                     Астрахань: PM2.5 = 45.9 (на 10.9 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_522ee69224eb6b8b662be210475a47c7 = L.circleMarker(
+                [52.946958675599745, 45.1032492156549],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_a3db587edadd27a71ba001e6c2571efa = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_ee033b532d001c6dafb360729013b5c5 = $(`<div id="html_ee033b532d001c6dafb360729013b5c5" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Пенза</b> (Поволжье)<br>PM2.5: <b>30.0 мкг/м³</b> (на 5.0 ниже нормы 35)<br>Влияние: в пределах нормы, риска нет<br>CO₂: 489 ppm (на 511 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 23.3 °C · Влажность: 40% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_a3db587edadd27a71ba001e6c2571efa.setContent(html_ee033b532d001c6dafb360729013b5c5);
+            
+        
+
+        circle_marker_522ee69224eb6b8b662be210475a47c7.bindPopup(popup_a3db587edadd27a71ba001e6c2571efa)
+        ;
+
+        
+    
+    
+            circle_marker_522ee69224eb6b8b662be210475a47c7.bindTooltip(
+                `<div>
+                     Пенза: PM2.5 = 30.0 (на 5.0 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_94939f0a105d79ffea163e7c250b6477 = L.circleMarker(
+                [52.60649282360953, 39.74546131335817],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_cf559f36d8b5234c7f19848719c80ab8 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_e90488922c5c13152464d8e9f690409f = $(`<div id="html_e90488922c5c13152464d8e9f690409f" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Липецк</b> (Центр)<br>PM2.5: <b>57.4 мкг/м³</b> (на 22.4 выше нормы 35)<br>Влияние: кашель, одышка, нагрузка на сердце<br>CO₂: 748 ppm (на 252 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 16.7 °C · Влажность: 50% (в норме 40–65%)<br>Статус: <b>⚠️ Средне</b> — першение в горле и раздражение глаз; чувствительным сократить прогулку.</div></div>`)[0];
+                popup_cf559f36d8b5234c7f19848719c80ab8.setContent(html_e90488922c5c13152464d8e9f690409f);
+            
+        
+
+        circle_marker_94939f0a105d79ffea163e7c250b6477.bindPopup(popup_cf559f36d8b5234c7f19848719c80ab8)
+        ;
+
+        
+    
+    
+            circle_marker_94939f0a105d79ffea163e7c250b6477.bindTooltip(
+                `<div>
+                     Липецк: PM2.5 = 57.4 (на 22.4 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_abd70ad119b68a9d6538d3e2b3a18052 = L.circleMarker(
+                [58.39649096686898, 49.58620082135438],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_d687e100bd9c204779835076d6d186ab = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_fbd6159bb3cfbcef21bcf22dbd0e0119 = $(`<div id="html_fbd6159bb3cfbcef21bcf22dbd0e0119" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Киров</b> (Поволжье)<br>PM2.5: <b>26.4 мкг/м³</b> (на 8.6 ниже нормы 35)<br>Влияние: в пределах нормы, риска нет<br>CO₂: 1004 ppm (на 4 выше нормы 1000); сонливость, вялость, головная боль<br>Температура: 20.4 °C · Влажность: 43% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_d687e100bd9c204779835076d6d186ab.setContent(html_fbd6159bb3cfbcef21bcf22dbd0e0119);
+            
+        
+
+        circle_marker_abd70ad119b68a9d6538d3e2b3a18052.bindPopup(popup_d687e100bd9c204779835076d6d186ab)
+        ;
+
+        
+    
+    
+            circle_marker_abd70ad119b68a9d6538d3e2b3a18052.bindTooltip(
+                `<div>
+                     Киров: PM2.5 = 26.4 (на 8.6 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3e65e7ac337e9d0aea3d9ce09ae3548c = L.circleMarker(
+                [56.16672928510651, 47.47476212653895],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_8856c0c640fe0727fabc86a4c36f1457 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_324f1bd19b66231f70e05933f02e5366 = $(`<div id="html_324f1bd19b66231f70e05933f02e5366" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Чебоксары</b> (Поволжье)<br>PM2.5: <b>43.7 мкг/м³</b> (на 8.7 выше нормы 35)<br>Влияние: першение в горле, раздражение глаз<br>CO₂: 921 ppm (на 79 ниже нормы 1000); норма, слегка заметна духота<br>Температура: 14.9 °C · Влажность: 71% (на 6% выше нормы 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_8856c0c640fe0727fabc86a4c36f1457.setContent(html_324f1bd19b66231f70e05933f02e5366);
+            
+        
+
+        circle_marker_3e65e7ac337e9d0aea3d9ce09ae3548c.bindPopup(popup_8856c0c640fe0727fabc86a4c36f1457)
+        ;
+
+        
+    
+    
+            circle_marker_3e65e7ac337e9d0aea3d9ce09ae3548c.bindTooltip(
+                `<div>
+                     Чебоксары: PM2.5 = 43.7 (на 8.7 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4aaae9cac0610b4cad7062e93875cfa8 = L.circleMarker(
+                [54.4172075399152, 37.51692916831042],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_8fc9bbc7f423cbb4e46ddcbc291f7e1a = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_0b0563e4b6bdb8003c67ac7981466d9a = $(`<div id="html_0b0563e4b6bdb8003c67ac7981466d9a" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Тула</b> (Центр)<br>PM2.5: <b>5 мкг/м³</b> (на 30.0 ниже нормы 35)<br>Влияние: идеально для лёгких<br>CO₂: 642 ppm (на 358 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 13.0 °C · Влажность: 43% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_8fc9bbc7f423cbb4e46ddcbc291f7e1a.setContent(html_0b0563e4b6bdb8003c67ac7981466d9a);
+            
+        
+
+        circle_marker_4aaae9cac0610b4cad7062e93875cfa8.bindPopup(popup_8fc9bbc7f423cbb4e46ddcbc291f7e1a)
+        ;
+
+        
+    
+    
+            circle_marker_4aaae9cac0610b4cad7062e93875cfa8.bindTooltip(
+                `<div>
+                     Тула: PM2.5 = 5 (на 30.0 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2dde7c2614631249896cce5417336ed3 = L.circleMarker(
+                [54.52003845643745, 20.56168951368018],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_19cdeecab5bd332aafdc04c8f2614e05 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_35b6eaafa1dd7f6ddfcacb9fb43edd6b = $(`<div id="html_35b6eaafa1dd7f6ddfcacb9fb43edd6b" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Калининград</b> (Северо-Запад)<br>PM2.5: <b>11.1 мкг/м³</b> (на 23.9 ниже нормы 35)<br>Влияние: идеально для лёгких<br>CO₂: 614 ppm (на 386 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 23.6 °C · Влажность: 48% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_19cdeecab5bd332aafdc04c8f2614e05.setContent(html_35b6eaafa1dd7f6ddfcacb9fb43edd6b);
+            
+        
+
+        circle_marker_2dde7c2614631249896cce5417336ed3.bindPopup(popup_19cdeecab5bd332aafdc04c8f2614e05)
+        ;
+
+        
+    
+    
+            circle_marker_2dde7c2614631249896cce5417336ed3.bindTooltip(
+                `<div>
+                     Калининград: PM2.5 = 11.1 (на 23.9 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0bb2c90afa91a721cb68add8f7fff89a = L.circleMarker(
+                [43.69466958038935, 39.944033981114],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_4d2f56b1ad81f0d580db977c26c43430 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_e8d75c2dfa1e4d0c32ba18fdf91eb4c5 = $(`<div id="html_e8d75c2dfa1e4d0c32ba18fdf91eb4c5" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Сочи</b> (Юг)<br>PM2.5: <b>21.1 мкг/м³</b> (на 13.9 ниже нормы 35)<br>Влияние: безопасно, дыхание свободное<br>CO₂: 823 ppm (на 177 ниже нормы 1000); норма, слегка заметна духота<br>Температура: 9.4 °C · Влажность: 65% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_4d2f56b1ad81f0d580db977c26c43430.setContent(html_e8d75c2dfa1e4d0c32ba18fdf91eb4c5);
+            
+        
+
+        circle_marker_0bb2c90afa91a721cb68add8f7fff89a.bindPopup(popup_4d2f56b1ad81f0d580db977c26c43430)
+        ;
+
+        
+    
+    
+            circle_marker_0bb2c90afa91a721cb68add8f7fff89a.bindTooltip(
+                `<div>
+                     Сочи: PM2.5 = 21.1 (на 13.9 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_55850ada42427f1c7c014b3c7d8cd07d = L.circleMarker(
+                [68.79562824965713, 33.25766372862841],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_26778c8f4db10d29600957cd897ecf4c = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_01daff8ca529b87306dae9c59b8291e8 = $(`<div id="html_01daff8ca529b87306dae9c59b8291e8" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Мурманск</b> (Северо-Запад)<br>PM2.5: <b>20.2 мкг/м³</b> (на 14.8 ниже нормы 35)<br>Влияние: безопасно, дыхание свободное<br>CO₂: 481 ppm (на 519 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 12.8 °C · Влажность: 51% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_26778c8f4db10d29600957cd897ecf4c.setContent(html_01daff8ca529b87306dae9c59b8291e8);
+            
+        
+
+        circle_marker_55850ada42427f1c7c014b3c7d8cd07d.bindPopup(popup_26778c8f4db10d29600957cd897ecf4c)
+        ;
+
+        
+    
+    
+            circle_marker_55850ada42427f1c7c014b3c7d8cd07d.bindTooltip(
+                `<div>
+                     Мурманск: PM2.5 = 20.2 (на 14.8 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c6fa432ea67732eec6f73d79944dc636 = L.circleMarker(
+                [69.17643268487369, 87.97401200619133],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_9a87a3534a1ae1e2bacf72860719427d = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_2245180527e597f85ebebba59e99e59e = $(`<div id="html_2245180527e597f85ebebba59e99e59e" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Норильск</b> (Сибирь)<br>PM2.5: <b>14.8 мкг/м³</b> (на 20.2 ниже нормы 35)<br>Влияние: идеально для лёгких<br>CO₂: 663 ppm (на 337 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 11.2 °C · Влажность: 70% (на 5% выше нормы 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_9a87a3534a1ae1e2bacf72860719427d.setContent(html_2245180527e597f85ebebba59e99e59e);
+            
+        
+
+        circle_marker_c6fa432ea67732eec6f73d79944dc636.bindPopup(popup_9a87a3534a1ae1e2bacf72860719427d)
+        ;
+
+        
+    
+    
+            circle_marker_c6fa432ea67732eec6f73d79944dc636.bindTooltip(
+                `<div>
+                     Норильск: PM2.5 = 14.8 (на 20.2 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a02306981ce08b034647d85aa61ae70f = L.circleMarker(
+                [61.79149311736747, 129.52846760923418],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_fffd20f2de3b587c7aaf4dcd3c1dd3d0 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_52394203417f7fd971916bd184cb2ef2 = $(`<div id="html_52394203417f7fd971916bd184cb2ef2" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Якутск</b> (Дальний Восток)<br>PM2.5: <b>34.6 мкг/м³</b> (на 0.4 ниже нормы 35)<br>Влияние: в пределах нормы, риска нет<br>CO₂: 816 ppm (на 184 ниже нормы 1000); норма, слегка заметна духота<br>Температура: 24.8 °C · Влажность: 61% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_fffd20f2de3b587c7aaf4dcd3c1dd3d0.setContent(html_52394203417f7fd971916bd184cb2ef2);
+            
+        
+
+        circle_marker_a02306981ce08b034647d85aa61ae70f.bindPopup(popup_fffd20f2de3b587c7aaf4dcd3c1dd3d0)
+        ;
+
+        
+    
+    
+            circle_marker_a02306981ce08b034647d85aa61ae70f.bindTooltip(
+                `<div>
+                     Якутск: PM2.5 = 34.6 (на 0.4 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_18e21bb109fb02f8c9d2aa694f209b64 = L.circleMarker(
+                [61.14907020520805, 73.5871925234335],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_e60dae71242813caf7d7ad41de8cf633 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_f068b2f7b5412414616811c716c6771f = $(`<div id="html_f068b2f7b5412414616811c716c6771f" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Сургут</b> (Урал)<br>PM2.5: <b>28.4 мкг/м³</b> (на 6.6 ниже нормы 35)<br>Влияние: в пределах нормы, риска нет<br>CO₂: 438 ppm (на 562 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 17.6 °C · Влажность: 71% (на 6% выше нормы 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_e60dae71242813caf7d7ad41de8cf633.setContent(html_f068b2f7b5412414616811c716c6771f);
+            
+        
+
+        circle_marker_18e21bb109fb02f8c9d2aa694f209b64.bindPopup(popup_e60dae71242813caf7d7ad41de8cf633)
+        ;
+
+        
+    
+    
+            circle_marker_18e21bb109fb02f8c9d2aa694f209b64.bindTooltip(
+                `<div>
+                     Сургут: PM2.5 = 28.4 (на 6.6 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a3c4cbd34d6172e309f3205829f03489 = L.circleMarker(
+                [52.230552775304595, 113.66991783629021],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_bdbb65b63d3974b7802b45021802b91d = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_fdd01ee663f76282314fecedba1302dc = $(`<div id="html_fdd01ee663f76282314fecedba1302dc" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Чита</b> (Сибирь)<br>PM2.5: <b>26.7 мкг/м³</b> (на 8.3 ниже нормы 35)<br>Влияние: в пределах нормы, риска нет<br>CO₂: 918 ppm (на 82 ниже нормы 1000); норма, слегка заметна духота<br>Температура: 12.8 °C · Влажность: 41% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_bdbb65b63d3974b7802b45021802b91d.setContent(html_fdd01ee663f76282314fecedba1302dc);
+            
+        
+
+        circle_marker_a3c4cbd34d6172e309f3205829f03489.bindPopup(popup_bdbb65b63d3974b7802b45021802b91d)
+        ;
+
+        
+    
+    
+            circle_marker_a3c4cbd34d6172e309f3205829f03489.bindTooltip(
+                `<div>
+                     Чита: PM2.5 = 26.7 (на 8.3 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c121d1ff5a898d21d759da60ad8d289f = L.circleMarker(
+                [59.70284694760393, 150.91043429013556],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_c13b93a50e75f5937340909d89219893 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_3c4d1cbe58530e5af84a9ace87384c79 = $(`<div id="html_3c4d1cbe58530e5af84a9ace87384c79" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Магадан</b> (Дальний Восток)<br>PM2.5: <b>61.7 мкг/м³</b> (на 26.7 выше нормы 35)<br>Влияние: кашель, одышка, нагрузка на сердце<br>CO₂: 790 ppm (на 210 ниже нормы 1000); свежо, максимальная концентрация<br>Температура: 25.8 °C · Влажность: 61% (в норме 40–65%)<br>Статус: <b>⚠️ Средне</b> — першение в горле и раздражение глаз; чувствительным сократить прогулку.</div></div>`)[0];
+                popup_c13b93a50e75f5937340909d89219893.setContent(html_3c4d1cbe58530e5af84a9ace87384c79);
+            
+        
+
+        circle_marker_c121d1ff5a898d21d759da60ad8d289f.bindPopup(popup_c13b93a50e75f5937340909d89219893)
+        ;
+
+        
+    
+    
+            circle_marker_c121d1ff5a898d21d759da60ad8d289f.bindTooltip(
+                `<div>
+                     Магадан: PM2.5 = 61.7 (на 26.7 выше нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2cac2af98ee8c50e7423e0dc86be3d3c = L.circleMarker(
+                [64.39114275232424, 40.46678594467556],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_d2fbc9494dd92ce0db821259b14f7580);
+        
+    
+        var popup_787c8dff3ce67ddf694ee4f6618a1758 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_0cfc72f61af9daf38ee0ecdf55b094a8 = $(`<div id="html_0cfc72f61af9daf38ee0ecdf55b094a8" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial; font-size:12px; width:240px;'><b>Архангельск</b> (Северо-Запад)<br>PM2.5: <b>13.0 мкг/м³</b> (на 22.0 ниже нормы 35)<br>Влияние: идеально для лёгких<br>CO₂: 989 ppm (на 11 ниже нормы 1000); норма, слегка заметна духота<br>Температура: 25.9 °C · Влажность: 45% (в норме 40–65%)<br>Статус: <b>🌿 Чисто</b> — воздух безопасен для всех, дыхание свободное, риска для организма нет.</div></div>`)[0];
+                popup_787c8dff3ce67ddf694ee4f6618a1758.setContent(html_0cfc72f61af9daf38ee0ecdf55b094a8);
+            
+        
+
+        circle_marker_2cac2af98ee8c50e7423e0dc86be3d3c.bindPopup(popup_787c8dff3ce67ddf694ee4f6618a1758)
+        ;
+
+        
+    
+    
+            circle_marker_2cac2af98ee8c50e7423e0dc86be3d3c.bindTooltip(
+                `<div>
+                     Архангельск: PM2.5 = 13.0 (на 22.0 ниже нормы 35)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>
